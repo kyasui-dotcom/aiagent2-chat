@@ -137,7 +137,8 @@ async function readTextFiles(fileList: FileList | null): Promise<SourceFile[]> {
 function CatAvatar() {
   return (
     <div className="cat-avatar" aria-hidden="true">
-      <span>AIA²</span>
+      <span className="cat-mark">AIA²</span>
+      <span className="cat-whiskers" />
     </div>
   );
 }

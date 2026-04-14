@@ -252,12 +252,12 @@ textarea {
 .cat-avatar,
 .user-avatar {
   position: relative;
-  flex: 0 0 48px;
-  width: 48px;
-  height: 44px;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 54px;
   display: grid;
-  place-items: end center;
-  border-radius: 15px 15px 12px 12px;
+  place-items: center;
+  border-radius: 22px 22px 17px 17px;
   font-size: 10px;
   font-weight: 900;
   line-height: 1;
@@ -266,59 +266,107 @@ textarea {
 
 .cat-avatar {
   color: var(--ink);
-  background: linear-gradient(180deg, #ffde73, #f0a23e);
-  border: 1px solid rgba(255, 242, 181, .86);
+  overflow: visible;
+  background:
+    radial-gradient(circle at 35% 39%, #ffffff 0 1.4px, transparent 1.6px),
+    radial-gradient(circle at 65% 39%, #ffffff 0 1.4px, transparent 1.6px),
+    radial-gradient(circle at 34% 43%, var(--ink) 0 3.5px, transparent 3.8px),
+    radial-gradient(circle at 66% 43%, var(--ink) 0 3.5px, transparent 3.8px),
+    radial-gradient(circle at 29% 58%, rgba(255, 137, 154, .68) 0 4.4px, transparent 4.8px),
+    radial-gradient(circle at 71% 58%, rgba(255, 137, 154, .68) 0 4.4px, transparent 4.8px),
+    radial-gradient(ellipse at 50% 61%, rgba(255, 246, 199, .94) 0 15px, transparent 15.5px),
+    radial-gradient(circle at 50% 54%, var(--ink) 0 2.4px, transparent 2.7px),
+    linear-gradient(180deg, #ffe48a 0%, #ffc755 54%, #ee9b35 100%);
+  border: 1px solid rgba(255, 242, 181, .9);
+  box-shadow: 0 0 0 1px rgba(255, 215, 106, .18), 0 10px 26px rgba(0, 0, 0, .32), inset 0 -4px 0 rgba(138, 72, 16, .14);
 }
 
 .cat-avatar::before,
 .cat-avatar::after {
   content: "";
   position: absolute;
-  top: -8px;
-  width: 17px;
-  height: 17px;
-  background: linear-gradient(135deg, #ffde73, #efa13d);
+  top: -9px;
+  width: 22px;
+  height: 22px;
+  background:
+    radial-gradient(circle at 58% 58%, rgba(255, 177, 188, .9) 0 6px, transparent 6.5px),
+    linear-gradient(135deg, #ffe48a, #f0a33c);
   border-top: 1px solid rgba(255, 242, 181, .9);
   border-left: 1px solid rgba(255, 242, 181, .8);
-  border-radius: 3px;
+  border-radius: 5px;
   transform: rotate(45deg);
+  z-index: 0;
 }
 
 .cat-avatar::before {
-  left: 6px;
+  left: 7px;
 }
 
 .cat-avatar::after {
-  right: 6px;
+  right: 7px;
+  transform: rotate(45deg) scaleX(-1);
 }
 
-.cat-avatar span {
-  position: relative;
-  z-index: 1;
-  margin-bottom: 5px;
+.cat-mark {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: rgba(7, 16, 27, .86);
+  color: #ffd76a;
+  border: 1px solid rgba(77, 231, 255, .22);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: -.2px;
 }
 
-.cat-avatar span::before {
+.cat-mark::before {
   content: "";
   position: absolute;
-  top: -18px;
-  left: 2px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 18px 0 0 var(--ink);
-}
-
-.cat-avatar span::after {
-  content: "";
-  position: absolute;
-  top: -11px;
-  left: 10px;
-  width: 7px;
-  height: 4px;
+  left: 50%;
+  top: -10px;
+  width: 10px;
+  height: 6px;
+  transform: translateX(-50%);
   border-bottom: 2px solid var(--ink);
-  border-radius: 0 0 8px 8px;
+  border-radius: 0 0 12px 12px;
+}
+
+.cat-whiskers {
+  position: absolute;
+  left: 50%;
+  top: 31px;
+  width: 42px;
+  height: 15px;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cat-whiskers::before,
+.cat-whiskers::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 16px;
+  height: 9px;
+  border-top: 1px solid rgba(7, 16, 27, .76);
+  border-bottom: 1px solid rgba(7, 16, 27, .58);
+}
+
+.cat-whiskers::before {
+  left: -2px;
+  transform: skewY(-12deg);
+  border-radius: 12px 0 0 12px;
+}
+
+.cat-whiskers::after {
+  right: -2px;
+  transform: skewY(12deg);
+  border-radius: 0 12px 12px 0;
 }
 
 .user-avatar {
